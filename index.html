@@ -1,0 +1,199 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Merry Christmas from Dad!</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Fredoka+One&family=Open+Sans:wght@400;700&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --lego-red: #E3000B;
+            --lego-yellow: #FFCF00;
+            --lego-blue: #0055BF;
+            --lego-green: #237841;
+            --lego-white: #FFFFFF;
+            --lego-black: #111111;
+        }
+
+        body {
+            font-family: 'Open Sans', sans-serif;
+            background-color: #f0f0f0;
+            overflow-x: hidden;
+        }
+
+        h1, h2, h3, .lego-font {
+            font-family: 'Fredoka One', cursive;
+        }
+
+        .lego-bg {
+            background-image: radial-gradient(rgba(0,0,0,0.1) 15%, transparent 16%), radial-gradient(rgba(0,0,0,0.1) 15%, transparent 16%);
+            background-size: 60px 60px;
+            background-position: 0 0, 30px 30px;
+        }
+
+        /* Animations */
+        @keyframes bounceIn {
+            0% { opacity: 0; transform: scale(0.3); }
+            50% { opacity: 1; transform: scale(1.05); }
+            70% { transform: scale(0.9); }
+            100% { transform: scale(1); }
+        }
+
+        @keyframes confetti-fall {
+            0% { transform: translateY(-100vh) rotate(0deg); opacity: 1; }
+            100% { transform: translateY(100vh) rotate(360deg); opacity: 0; }
+        }
+
+        .animate-bounce-in { animation: bounceIn 0.8s cubic-bezier(0.215, 0.610, 0.355, 1.000) both; }
+        
+        .confetti {
+            position: fixed;
+            width: 10px;
+            height: 10px;
+            background-color: var(--lego-red);
+            top: 0;
+            z-index: 9999;
+            pointer-events: none;
+        }
+
+        .hidden { display: none !important; }
+    </style>
+</head>
+<body class="lego-bg min-h-screen flex flex-col items-center justify-center p-4">
+
+    <!-- Screen: The Reveal -->
+    <div id="reveal-screen" class="w-full max-w-2xl z-10">
+        <div class="bg-white rounded-3xl p-8 border-b-8 border-gray-300 shadow-2xl relative overflow-hidden">
+            
+            <div class="text-center mt-6">
+                <h2 id="greeting" class="text-4xl md:text-5xl text-[#0055BF] mb-4">Merry Christmas!</h2>
+                <p class="text-xl text-gray-600 mb-8">Dad has a special mission for you...</p>
+
+                <!-- Mystery Box -->
+                <div id="mystery-box" onclick="openGift()" class="cursor-pointer mx-auto w-64 h-64 relative group transition-transform transform hover:scale-105 active:scale-95">
+                    <div class="absolute inset-0 bg-[#FFCF00] rounded-lg border-b-8 border-[#d4ac00] shadow-lg flex items-center justify-center z-20 transition-all duration-500 origin-top" id="box-lid">
+                        <span class="text-6xl animate-pulse">🎁</span>
+                        <div class="absolute bottom-4 text-[#111] font-bold text-xl opacity-75">CLICK TO OPEN</div>
+                    </div>
+                    <div class="absolute inset-0 bg-[#E3000B] rounded-lg transform rotate-3 z-10"></div>
+                </div>
+
+                <!-- The Content (Hidden initially) -->
+                <div id="gift-content" class="hidden animate-bounce-in">
+                    <div class="flex justify-center mb-6">
+                        <img src="https://t3.ftcdn.net/jpg/06/76/88/18/240_F_676881897_kOLkXPaMhhUopFGBh1x96jt9JliG8P4d.jpg" alt="Lego Pile" class="w-64 h-40 object-cover rounded-xl shadow-lg border-4 border-white transform -rotate-2">
+                    </div>
+                    <h3 class="text-3xl md:text-4xl text-[#E3000B] mb-4 uppercase">The Ultimate LEGO Date!</h3>
+                    
+                    <div class="bg-blue-50 rounded-xl p-6 text-left space-y-4 border-l-8 border-[#0055BF]">
+                        <div class="flex items-start gap-4">
+                            <div class="bg-[#0055BF] text-white p-2 rounded-lg shrink-0 mt-1">1</div>
+                            <div>
+                                <h4 class="font-bold text-lg text-gray-800">Trip to the LEGO Store</h4>
+                                <p class="text-gray-600">Just you and Dad. No distractions.</p>
+                            </div>
+                        </div>
+                        <div class="flex items-start gap-4">
+                            <div class="bg-[#E3000B] text-black p-2 rounded-lg shrink-0 mt-1 font-bold">2</div>
+                            <div>
+                                <h4 class="font-bold text-lg text-gray-800">Pick YOUR Set</h4>
+                                <p class="text-gray-600">Walk the aisles. Choose the one YOU want most.</p>
+                            </div>
+                        </div>
+                        <div class="flex items-start gap-4">
+                            <div class="bg-[#237841] text-white p-2 rounded-lg shrink-0 mt-1">3</div>
+                            <div>
+                                <h4 class="font-bold text-lg text-gray-800">Build & Chill</h4>
+                                <p class="text-gray-600">Back to Dad's place to build it together. Snacks included!</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="mt-8 p-4 bg-yellow-100 rounded-lg text-yellow-800 font-bold border-2 border-[#FFCF00] border-dashed">
+                        Coupon Valid For: <span id="kid-name-coupon">[Name]</span> & Dad
+                    </div>
+
+                    <p class="mt-6 text-gray-500 italic text-sm">Offer valid anytime. Batteries not included (unless the set needs them!)</p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Audio Effects (simulated) -->
+    <script>
+        // Get name from URL
+        const urlParams = new URLSearchParams(window.location.search);
+        // Default to "Buddy" if ?n= is missing, or capitalize the input if present
+        let rawName = urlParams.get('n');
+        let kidName = rawName ? rawName : 'Buddy';
+        
+        // Simple capitalization fix just in case they type "atticus"
+        if(rawName) {
+             kidName = rawName.charAt(0).toUpperCase() + rawName.slice(1);
+        }
+
+        // Initialize Icons ensuring library is loaded
+        document.addEventListener("DOMContentLoaded", function() {
+            // Set the name immediately
+            document.getElementById('greeting').innerText = `Merry Christmas, ${kidName}!`;
+            document.getElementById('kid-name-coupon').innerText = kidName;
+
+            if (typeof lucide !== 'undefined') {
+                lucide.createIcons();
+            } else {
+                console.warn("Lucide icons not loaded, retrying...");
+                setTimeout(() => {
+                     if (typeof lucide !== 'undefined') lucide.createIcons();
+                }, 500);
+            }
+        });
+
+        function openGift() {
+            const lid = document.getElementById('box-lid');
+            
+            // Animate lid opening
+            lid.style.transform = 'rotateX(-180deg) translateY(-50px)';
+            lid.style.opacity = '0';
+
+            setTimeout(() => {
+                document.getElementById('mystery-box').classList.add('hidden');
+                document.getElementById('gift-content').classList.remove('hidden');
+                
+                // Ensure icons inside hidden divs are rendered
+                 if (typeof lucide !== 'undefined') lucide.createIcons();
+                 
+                createConfetti();
+            }, 400);
+        }
+
+        function createConfetti() {
+            const colors = ['#E3000B', '#FFCF00', '#0055BF', '#237841'];
+            
+            for (let i = 0; i < 100; i++) {
+                const confetti = document.createElement('div');
+                confetti.classList.add('confetti');
+                confetti.style.left = Math.random() * 100 + 'vw';
+                confetti.style.backgroundColor = colors[Math.floor(Math.random() * colors.length)];
+                confetti.style.animation = `confetti-fall ${Math.random() * 2 + 2}s linear forwards`;
+                
+                // Random shapes
+                if (Math.random() > 0.5) {
+                    confetti.style.borderRadius = '50%';
+                } else {
+                    confetti.style.width = '15px';
+                    confetti.style.height = '8px'; // brick shape
+                }
+
+                document.body.appendChild(confetti);
+
+                // Clean up
+                setTimeout(() => {
+                    confetti.remove();
+                }, 4000);
+            }
+        }
+    </script>
+</body>
+</html>
